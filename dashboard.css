@@ -1,0 +1,159 @@
+/* Blue dark theme inspired UI */
+:root {
+  --bg: #0b1437;
+  --panel: #111c44;
+  --panel-2: #0f1a3a;
+  --text: #e6ecff;
+  --muted: #9bb0ff;
+  --accent: #3b82f6; /* blue */
+  --accent-2: #2563eb;
+  --card-radius: 16px;
+  --pad: 20px;
+  --gap: 20px;
+  --shadow: 0 10px 25px rgba(0,0,0,.35);
+  /* ЕДИНЫЕ размеры для KPI и Канбана */
+  --metrics-title-size: 13px;
+  --metrics-num-size: 24px;
+}
+
+body.blue {
+  background: radial-gradient(1000px 600px at 10% 0%, #0e1a4b 0%, #0b1437 40%), #0b1437;
+  color: var(--text);
+  margin: 0;
+  font: 14px/1.5 Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+header {
+  position: sticky; top: 0; z-index: 5;
+  background: linear-gradient(180deg, rgba(17,28,68,.9), rgba(17,28,68,.6));
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(59,130,246,.2);
+  padding: 16px 24px;
+}
+header h1 { margin: 0; font-size: 18px; color: #cfe1ff; letter-spacing: .4px; }
+
+.container { max-width: 1280px; margin: 24px auto; padding: 0 24px; }
+
+/* Uniform vertical spacing between blocks */
+.container > * + * { margin-top: 26px; }
+
+/* KPI cards */
+.kpi-panel {
+  display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+.card, .kpi-card, .panel {
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid rgba(59,130,246,.2);
+  border-radius: var(--card-radius);
+  padding: var(--pad);
+  box-shadow: var(--shadow);
+}
+.kpi-card h3 { margin: 0 0 8px; color: var(--muted); font-weight: 500; font-size: 13px; }
+.kpi-card p { margin: 0; font-size: 28px; font-weight: 700; color: #ffffff; }
+.kpi-card p .unit { color: var(--muted); font-weight: 600; font-size: 16px; margin-left: 6px; }
+
+/* ЕДИНЫЙ стиль карточек чисел для KPI и Канбана */
+.kpi-panel .kpi-card h3 {
+  font-size: var(--metrics-title-size);
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 8px 0;
+}
+
+.kpi-panel .kpi-card .kpi-num {
+  font-size: var(--metrics-num-size);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Table panels */
+.table-panel h2, .managers-panel h2, .kanban-panel h2, .ai-panel h2, .cumulative-panel h2 {
+  margin: 0 0 12px; font-size: 16px; color: #cfe1ff; font-weight: 600;
+}
+
+table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 14px; }
+thead th {
+  background: rgba(59,130,246,.18);
+  color: #d9e6ff; font-weight: 600; text-align: left; padding: 12px 14px; font-size: 13px;
+}
+tbody td { padding: 12px 14px; border-bottom: 1px solid rgba(59,130,246,.15); }
+tbody tr:hover { background: rgba(59,130,246,.08); }
+.total-row td { font-weight: 700; color: #ffffff; background: rgba(59,130,246,.12); }
+.currency { color: #cfe1ff; font-weight: 700; }
+
+/* Kanban */
+.kanban-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--gap); }
+.kanban-column { 
+  background: linear-gradient(180deg, var(--panel), var(--panel-2)); 
+  border: 1px solid rgba(59,130,246,.2); 
+  border-radius: var(--card-radius); 
+  padding: var(--pad); 
+  box-shadow: var(--shadow); 
+  cursor: pointer; 
+  transition: transform .12s ease; 
+}
+.kanban-column:hover { transform: translateY(-2px); }
+.kanban-column h3 { margin: 0 0 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.kanban-column p { margin: 0; font-weight: 800; color: #fff; }
+/* Remove Kanban-only typography; use default card styles */
+/* .kanban-title, .kanban-count overrides removed to inherit .kpi-card styles */
+/* Keep grid responsive for legacy page */
+.kanban-board, .kpi-panel { display:grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: var(--gap); }
+@media (max-width:1200px){ .kanban-board, .kpi-panel { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (max-width:800px){ .kanban-board, .kpi-panel { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width:520px){ .kanban-board, .kpi-panel { grid-template-columns: 1fr; } }
+/* Collapsible details for kanban */
+.status-details { display: none; margin-top: 12px; }
+.status-details.open { display: block; animation: fadeIn .22s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px);} to { opacity: 1; transform: translateY(0);} }
+
+/* Kanban cards behave like buttons */
+.kanban-panel .kpi-card { cursor: pointer; }
+.kanban-panel .kpi-card:hover { transform: translateY(-2px); transition: transform .12s ease; }
+
+/* Managers + cumulative */
+.managers-panel, .table-panel, .kanban-panel, .ai-panel, .cumulative-panel { background: linear-gradient(180deg, var(--panel), var(--panel-2)); border: 1px solid rgba(59,130,246,.2); border-radius: var(--card-radius); padding: var(--pad); box-shadow: var(--shadow); }
+.periods { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: 12px; }
+.period h4 { margin: 0 0 6px; color: var(--muted); }
+.period p { margin: 4px 0; }
+
+/* Remove cumulative panel spacing if any */
+.cumulative-panel { display: none; }
+
+/* AI */
+.ai-panel { background: radial-gradient(600px 300px at 10% 0%, #1a2e6b 0%, #111c44 60%); }
+.ai-panel p strong { color: #ffffff; }
+
+/* Badges / chips */
+.badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(59,130,246,.2); color: #cfe1ff; font-size: 12px; }
+
+.section-title { margin: 0 0 14px; font-size: 16px; color: #cfe1ff; font-weight: 700; }
+.kpi-wrap { margin-bottom: 24px; }
+
+.kpi-panel { gap: var(--gap); }
+.kpi-card { min-width: 0; }
+.kpi-num { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; max-width: 100%; }
+
+/* Responsive grid tweaks */
+@media (max-width: 1200px){
+  .kpi-panel { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .kanban-board { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 800px){
+  .kpi-panel { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .kanban-board { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px){
+  .kpi-panel { grid-template-columns: 1fr; }
+  .kanban-board { grid-template-columns: 1fr; }
+}
+
+/* Prevent overflow for big numbers inside tables */
+td, th { word-break: break-word; }
+
+/* Comfortable paddings for panels */
+.panel, .kanban-panel, .table-panel, .managers-panel, .ai-panel { padding: 24px; }
